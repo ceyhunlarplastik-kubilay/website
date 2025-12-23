@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 // import { Navbar } from "@/components/Navbar";
+import { ReactQueryProvider } from "./providers";
 import {
   ClerkProvider,
   SignInButton,
@@ -39,7 +40,7 @@ export default function RootLayout({
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           {/* <Navbar /> */}
-          {children}
+          <ReactQueryProvider>{children}</ReactQueryProvider>
           <Toaster />
         </body>
       </html>

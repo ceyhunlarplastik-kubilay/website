@@ -1,14 +1,14 @@
 import { redirect } from "next/navigation";
 import { checkRole } from "@/utils/roles";
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   // RBAC: Role Based Access Control
   // Kullanıcı admin rolüne sahip değilse, giriş sayfasına yönlendir
-  if (!checkRole("admin")) {
+  if (!(await checkRole("admin"))) {
     redirect("/sign-in");
   }
   return (
