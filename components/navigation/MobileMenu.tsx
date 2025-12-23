@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { productItems } from "@/constants/products";
+import { categoryItems } from "@/constants/products";
 
 export const MobileMenu = ({
   setMobileOpen,
@@ -82,14 +82,14 @@ export const MobileMenu = ({
               </svg>
             </summary>
             <div className="ml-3 mb-2 flex flex-col gap-2 text-base text-muted-foreground">
-              {productItems.map((p) => (
+              {categoryItems.map((c) => (
                 <Link
-                  key={p.title}
+                  key={c.title}
                   className="menu-subitem-ios py-1 block"
-                  href={p.href}
+                  href={c.href}
                   onClick={() => setMobileOpen(false)}
                 >
-                  {p.title}
+                  {c.title}
                 </Link>
               ))}
             </div>
