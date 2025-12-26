@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useState, useRef } from "react";
+import { motion, useScroll, useMotionValueEvent } from "motion/react";
 import { NavigationHeader } from "@/components/navigation/NavigationHeader";
 import { MobileMenu } from "@/components/navigation/MobileMenu";
 
@@ -15,34 +16,36 @@ const NavigationGroup = dynamic(
 
 export function Navbar() {
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const lastScrollY = useRef(0);
+  const { scrollY } = useScroll();
 
-  useEffect(() => {
-    const controlNavbar = () => {
-      const currentScrollY = window.scrollY;
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = lastScrollY.current;
+    const diff = latest - previous;
 
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        // Scrolling down & past threshold
-        setIsVisible(false);
-      } else {
-        // Scrolling up
-        setIsVisible(true);
-      }
+    // Scroll threshold: aşağı kaydırınca gizle, yukarı kaydırınca göster
+    if (diff > 10 && latest > 100) {
+      setIsVisible(false);
+    } else if (diff < -10) {
+      setIsVisible(true);
+    }
 
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener("scroll", controlNavbar);
-    return () => window.removeEventListener("scroll", controlNavbar);
-  }, [lastScrollY]);
+    lastScrollY.current = latest;
+  });
 
   return (
     <>
-      {/* <NavigationHeader isVisible={isVisible} setMobileOpen={setMobileOpen} /> */}
-      <NavigationHeader isVisible={isVisible} setMobileOpen={setMobileOpen}>
-        <NavigationGroup />
-      </NavigationHeader>
+      <motion.div
+        initial={{ y: 0 }}
+        animate={{ y: isVisible ? 0 : "-100%" }}
+        transition={{ duration: 0.35, ease: "easeInOut" }}
+        className="fixed top-0 left-0 right-0 z-50 bg-background/70 backdrop-blur-sm shadow-sm"
+      >
+        <NavigationHeader isVisible={isVisible} setMobileOpen={setMobileOpen}>
+          <NavigationGroup />
+        </NavigationHeader>
+      </motion.div>
 
       {/* =============================
           iOS SAFARI STYLE MOBILE MENU

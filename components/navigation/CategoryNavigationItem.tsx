@@ -38,7 +38,7 @@ export function CategoryNavigationItem() {
                   key={category._id}
                   title={category.name}
                   code={category.code}
-                  href={`/products/${category._id}`}
+                  href={`/category/${category._id}`}
                   imageStatic={`/categories/img/${category.code}.jpg`}
                   imageAnimated={`/categories/gif/${category.code}.gif`}
                   // unoptimized

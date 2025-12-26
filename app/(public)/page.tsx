@@ -5,6 +5,14 @@
 import { useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { toast } from "sonner";
+import { HeroSection } from "@/components/home/HeroSection";
+import { AboutSection } from "@/components/home/AboutSection";
+import { ServicesSection } from "@/components/home/ServicesSection";
+import { ProductsSection } from "@/components/home/Marquee";
+// import { ProductsSection } from "@/components/home/ProductsSection";
+import { QualitySection } from "@/components/home/QualitySection";
+import { SustainabilitySection } from "@/components/home/SustainabilitySection";
+import { ContactSection } from "@/components/home/ContactSession";
 
 export default function Home() {
   const params = useSearchParams();
@@ -33,12 +41,19 @@ export default function Home() {
   }, [params]);
   return (
     <div className="min-h-screen">
-      <main className="max-w-4xl mx-auto px-4 py-16 space-y-8">
-        <h1 className="text-4xl font-bold text-center mb-12">
-          Ceyhunlar Plastik - Ana Sayfa
-        </h1>
+      <main className="max-w-8xl mx-auto pb-16">
+        {/* <main className="max-w-8xl mx-auto pb-16 space-y-8"> */}
+        {/* her child arasına 32px boşluk koyar. */}
+        <HeroSection />
+        <AboutSection />
+        <ServicesSection />
+        <ProductsSection />
+        {/* <ProductsSection /> */}
+        <QualitySection />
+        <SustainabilitySection />
+        <ContactSection />
 
-        <section className="space-y-4">
+        {/*         <section className="space-y-4">
           <h2 className="text-2xl font-semibold">Hakkımızda</h2>
           <p className="text-lg leading-relaxed text-gray-700">
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
@@ -143,7 +158,7 @@ export default function Home() {
             consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla
             pariatur?
           </p>
-        </section>
+        </section> */}
       </main>
 
       <footer className="bg-gray-100 mt-16 py-8">
