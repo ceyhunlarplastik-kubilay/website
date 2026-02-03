@@ -5,7 +5,7 @@ import {
   NavigationMenuTrigger,
   NavigationMenuContent,
 } from "@/components/ui/navigation-menu";
-import { CategoryCard } from "./CategoryCard";
+import { CategoryCard } from "@/components/navigation/CategoryCard";
 
 import { useCategories } from "@/hooks/categories/useCategory";
 
@@ -38,10 +38,11 @@ export function CategoryNavigationItem() {
                   key={category._id}
                   title={category.name}
                   code={category.code}
-                  href={`/category/${category._id}`}
+                  href={`/urun-kategori/${category._id}`}
                   imageStatic={`/categories/img/${category.code}.jpg`}
                   imageAnimated={`/categories/gif/${category.code}.gif`}
                   // unoptimized
+                  asNavigationItem
                 >
                   {category.description}
                 </CategoryCard>

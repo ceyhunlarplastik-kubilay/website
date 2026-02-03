@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchCategories, fetchCategoryById } from "@/lib/categories/api";
+import { fetchCategories, fetchCategoryById, fetchCategoryBySlug } from "@/lib/categories/api";
 
 export function useCategories() {
     return useQuery({
@@ -22,3 +22,10 @@ export function useCategory(id: string) {
     });
 }
 
+export function useCategorySlug(slug: string) {
+    return useQuery({
+        queryKey: ["category", slug],
+        queryFn: () => fetchCategoryBySlug(slug),
+        enabled: !!slug, // slug gelmeden çalışmasın
+    });
+}

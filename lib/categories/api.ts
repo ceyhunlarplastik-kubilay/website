@@ -4,6 +4,7 @@ export type Category = {
     _id: string;
     code: number;
     name: string;
+    slug: string;
     description?: string;
     createdAt: string;
     updatedAt: string;
@@ -28,6 +29,7 @@ export async function fetchCategories(): Promise<Category[]> {
         _id: category._id,
         code: category.code,
         name: category.name,
+        slug: category.slug,
         description: category.description,
         createdAt: category.createdAt,
         updatedAt: category.updatedAt,
@@ -37,12 +39,25 @@ export async function fetchCategories(): Promise<Category[]> {
 export async function fetchCategoryById(id: string): Promise<Category> {
     const res = await api.get<GetCategoryResponse>(`/public/category/${id}`);
 
-    console.log("Resssss: ", res);
+    return {
+        _id: res.data.data._id,
+        code: res.data.data.code,
+        name: res.data.data.name,
+        slug: res.data.data.slug,
+        description: res.data.data.description,
+        createdAt: res.data.data.createdAt,
+        updatedAt: res.data.data.updatedAt,
+    };
+}
+
+export async function fetchCategoryBySlug(slug: string): Promise<Category> {
+    const res = await api.get<GetCategoryResponse>(`/public/category/${slug}`);
 
     return {
         _id: res.data.data._id,
         code: res.data.data.code,
         name: res.data.data.name,
+        slug: res.data.data.slug,
         description: res.data.data.description,
         createdAt: res.data.data.createdAt,
         updatedAt: res.data.data.updatedAt,

@@ -1,18 +1,19 @@
 import { api } from "@/lib/http/api";
+import type { ProductListQuery } from "@/lib/products/types";
 
 export type Product = {
-    categoryId: string;
     name: string;
+    slug: string;
+    description: string;
+    categoryId: string;
     seriesNumber: string;
+    mainImage?: {
+        url: string;
+    };
     variantCount: number;
     productKey: string;
     supplierCount: number;
     productKeyParts: number[];
-
-    code: number;
-    description?: string;
-    createdAt: string;
-    updatedAt: string;
 };
 
 type ListProductsResponse = {
@@ -27,34 +28,10 @@ type ListProductsResponse = {
     };
 };
 
-export async function fetchProducts({
-    categoryId,
-    page,
-    limit,
-}: {
-    categoryId?: string;
-    page?: number;
-    limit?: number;
-}): Promise<Product[]> {
-    const res = await api.get<ListProductsResponse>("/public/products", {
-        params: {
-            categoryId,
-            page,
-            limit,
-        }
-    });
+export async function fetchProducts(params: ProductListQuery) {
+    const res = await api.get<ListProductsResponse>("/public/products", { params });
 
-    return res.data.data.items.map((product) => ({
-        categoryId: product.categoryId,
-        code: Number(product.code),
-        name: product.name,
-        seriesNumber: product.seriesNumber,
-        variantCount: Number(product.variantCount),
-        productKey: product.productKey,
-        supplierCount: Number(product.supplierCount),
-        productKeyParts: product.productKeyParts,
-        description: product.description,
-        createdAt: product.createdAt,
-        updatedAt: product.updatedAt,
-    }));
+    console.log("[LIB/products] Frontend Data:", res.data.data);
+
+    return res.data.data;
 }
